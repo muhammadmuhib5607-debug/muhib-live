@@ -580,12 +580,16 @@ function resumePending(){
  if(a==='start a live')openDash();else if(a==='connect your social accounts')openSocialBridge();
  else if(a==='open settings')openSettings();
 }
+/* Always return to Muhib Live itself after Google/email sign-in, never to Muhib AI.
+   This exact URL must also be in the auth project's Redirect URLs allow-list,
+   otherwise the provider falls back to its Site URL (Muhib AI). */
+function authReturnUrl(){return /^(localhost|127\.0\.0\.1)$/.test(location.hostname)?location.origin+location.pathname:'https://muhiblive.podu.dev/'}
 async function loginWithGoogle(){
  if(isLoggedIn())return;
  if(!sb)return authError('Sign-in could not load. Check your internet and try again.');
  const btn=$('googleBtn');btn.disabled=true;$('googleBtnLabel').textContent='Opening Google…';
  if(pendingAction)sessionStorage.setItem('ml_pending',pendingAction);
- const back=location.origin+location.pathname;
+ const back=authReturnUrl();
  const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:back,queryParams:{prompt:'select_account'}}});
  if(error){btn.disabled=false;$('googleBtnLabel').textContent='Continue with Google';authError('Google sign-in could not open: '+error.message)}
 }
@@ -622,7 +626,7 @@ async function submitAuth(){
  const btn=$('authSubmit');btn.disabled=true;btn.textContent=authMode==='create'?'Creating account…':'Logging in…';
  try{
   if(authMode==='create'){
-   const {data,error}=await sb.auth.signUp({email,password:pass,options:{data:{full_name:name}}});
+   const {data,error}=await sb.auth.signUp({email,password:pass,options:{emailRedirectTo:authReturnUrl(),data:{full_name:name}}});
    if(error)throw error;
    if(data.session){setAuthUser(data.session.user);closeAuth();toast('Account created — welcome to Muhib Live')}
    else{setAuthTab('login');authError('Account created. Confirm your email, then log in.')}
