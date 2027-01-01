@@ -370,19 +370,28 @@ window.mlSdp=function(sdp){
 .sbIgB{background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf)} .sbFbB{background:#1877f2}.sbYtB{background:#ff0033}.sbTtB{background:#111;border:1px solid #444!important}
 .sbStatus{font-weight:700;margin-top:9px}
 @media(max-width:420px){.sbGrid{grid-template-columns:1fr 1fr}}
+/* ML v8 organized dashboard + settings */
+.dashSection{margin:22px 0 4px;padding-top:16px;border-top:1px solid var(--line)}
+.dashSection h4{margin:0;font-size:17px;letter-spacing:-.2px}
+.dashSection p{margin:3px 0 0;color:var(--mut);font-size:13px;line-height:1.45}
+.dashtabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.dashtabs::-webkit-scrollbar{display:none}
+.dashtabs button{flex:1 0 auto;padding:10px 12px;font-size:14px}
+@media(max-width:420px){.dashtabs button{padding:9px 8px;font-size:13px}}
+.socialRow{display:flex;gap:9px;align-items:end;margin:12px 0}
+.socialRow .field{flex:1;margin:0}
+.socialRow .ghost{flex:none;min-height:48px}
+.stepsBox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 15px;margin:12px 0;line-height:1.55;font-size:14px}
+#loginBtn:disabled{opacity:.65}
 </style></head><body><noscript><h1>Muhib Live — Free Live Streaming Website</h1><p>Watch live streams, go live with your camera or an uploaded video, enjoy live comments, likes, polls and share your live link. Please enable JavaScript to use Muhib Live.</p></noscript>
 <header>
  <div class="logo"><i id="logoMark">▶</i><span id="brandName" style="background:none;color:var(--txt);-webkit-text-fill-color:var(--txt)">Muhib</span><span id="brandAccent">Live</span></div>
  <div class="search">⌕<input id="q" placeholder="Search live"></div>
- <button class="ghost" id="customizeBtn" onclick="openSettings()" aria-label="Customize dashboard">Customize</button><button class="ghost" id="loginBtn">Sign in</button>
+ <button class="ghost" id="customizeBtn" onclick="openSettings()" aria-label="Open settings">Settings</button><button class="ghost" id="loginBtn">Sign in</button>
 </header>
 <main>
  <section class="hero"><div><h1 id="heroTitle">Watch live. Go live.</h1><p id="heroSub">Camera live or upload a video and stream it live — with live comments.</p></div>
  <button class="btn" id="heroBtn" onclick="openDash()">● Start Live</button></section>
- <section class="sbCard"><h2 style="margin:0">🔗 Social Connect — Instagram · Facebook · YouTube · TikTok</h2>
-<p style="margin:8px 0 0">Apne accounts connect karein: <b>1)</b> username likh kar Save, <b>2)</b> yahan live start karein, <b>3)</b> announcement panel se ek tap mein sab ko bata dein ke aap live hain.</p>
-<div class="sbGrid"><button class="sbIgB" onclick="openSocialBridge('ig')">Connect Instagram</button><button class="sbFbB" onclick="openSocialBridge('fb')">Connect Facebook</button><button class="sbYtB" onclick="openSocialBridge('yt')">Connect YouTube</button><button class="sbTtB" onclick="openSocialBridge('tt')">Connect TikTok</button></div>
-<div class="sbStatus" id="sbHomeStatus"></div></section>
 <h2><span class="dot"></span>Live now <small style="color:var(--mut);font-weight:600">· most viewers first</small></h2>
  <div class="grid" id="grid"></div>
  <div class="empty" id="empty">No one is live right now.<br><b style="color:var(--txt)">Tap the + button below and start the first live.</b></div>
@@ -408,23 +417,10 @@ window.mlSdp=function(sdp){
 <div class="sheet" id="dash"><div class="panel">
  <div class="dashHead"><div class="avatar" id="dashAvatar">M</div><div><h3 style="margin:0">Your Live Dashboard</h3><p style="margin:2px 0 0" id="dashSub">Your stage is ready. The world is waiting…</p></div></div><div class="readyBar"><i></i></div>
  <div class="profileCard"><div class="avatar" id="profAvatar">M</div><div style="flex:1;min-width:0"><b id="profName">Guest</b><small id="profEmail">Sign in to see your profile</small></div>
- <button class="ghost" onclick="closeDash();openSettings();setTab(document.querySelectorAll('.dashtabs button')[2],'tabProfile')">Edit Profile</button>
- <button class="ghost" onclick="closeDash();openSettings()">Customize</button></div>
- <div class="sbCard" id="socialBridge">
-  <label style="font-size:16px">🔗 Social Connect — Instagram · Facebook · YouTube · TikTok</label>
-  <div class="smallnote" style="margin:6px 0 10px"><b>Connect kaise karein:</b> 1) Neeche apna username likhein aur <b>Save Connect</b> dabayein. 2) Live start karein. 3) Screen par announcement panel aye ga — ek tap se Facebook post, Instagram/TikTok ke liye announcement copy, YouTube Live setup khul jayega, live link ke saath. <b>Stream key yahan kabhi na likhein.</b></div>
-  <div class="row"><div class="field"><label>Instagram username</label><input id="sbIg" maxlength="40" placeholder="@yourname" autocomplete="off"></div>
-  <div class="field"><label>Facebook page / profile</label><input id="sbFb" maxlength="60" placeholder="facebook.com/yourpage" autocomplete="off"></div></div>
-  <div class="row"><div class="field"><label>YouTube channel</label><input id="sbYt" maxlength="60" placeholder="@yourchannel" autocomplete="off"></div><div class="field"><label>TikTok username</label><input id="sbTt" maxlength="40" placeholder="@yourname" autocomplete="off"></div></div><div class="sbStatus" id="sbStatus"></div>
-  <div class="switch"><span>Live start par announcement panel dikhao</span><input type="checkbox" id="sbAnnounce" checked onchange="sbSave()"></div>
-  <div class="row" style="margin-top:10px;flex-wrap:wrap">
-   <button class="ghost" type="button" onclick="sbSave();toast('Social accounts saved — connected ✓')">Save Connect</button>
-   <button class="ghost" type="button" onclick="sbOpen('yt')">YouTube Live setup</button>
-   <button class="ghost" type="button" onclick="sbOpen('fb')">Facebook Live setup</button>
-   <button class="ghost" type="button" onclick="sbOpen('ig')">Instagram kholo</button><button class="ghost" type="button" onclick="sbOpen('tt')">TikTok Live kholo</button>
-  </div>
-  <div class="smallnote" style="margin-top:10px">Sach baat: ek hi live chaaro platforms par <b>video ke saath</b> bhejna (multistream) is free website se seedha nahi hota — Instagram/Facebook/YouTube har ek apni alag live stream mangta hai, aur us ke liye ek RTMP relay server + har platform ki stream key chahiye hoti hai. Bridge abhi announcement + one-tap setup deta hai taake aap ki audience ko foran pata chal jaye. RTMP server lagana ho to woh alag step hai — stream keys kabhi chat ya is page par na dein.</div>
- </div>
+ <button class="ghost" onclick="openSettingsTab('tabProfile')">Edit Profile</button>
+ <button class="ghost" onclick="openSettingsTab('tabSocial')">Social Accounts</button>
+ <button class="ghost" onclick="openSettingsTab('tabTheme')">Settings</button></div>
+ <div class="dashSection"><h4>1 · Live Setup</h4><p>Test your camera and mic, choose Camera Live or Video Upload Live, then add a title.</p></div>
  <div class="previewWrap" id="previewWrap"><video id="preview" autoplay playsinline muted></video><span class="pvTag" id="pvTag">Camera preview — tap Test Camera</span></div>
  <div class="row"><button class="ghost" id="testBtn" onclick="testDevices()">Test Camera & Mic</button><button class="ghost" onclick="stopPreview()">Stop Preview</button></div>
  <div class="micMeter" aria-label="Microphone level"><i id="micLevel"></i></div>
@@ -439,35 +435,38 @@ window.mlSdp=function(sdp){
  <div class="smallnote" id="fileInfo" style="margin-top:8px">No size limit — heavy videos work too. The file is not uploaded; it streams live straight from your phone, so there is no waiting.</div>
  <div class="switch"><span>Hear movie on my phone</span><input type="checkbox" id="hearMovie" onchange="applyHearMovie()"></div>
 <div class="switch"><span>Auto-duck: movie sound lowers when I speak</span><input type="checkbox" id="duckOn" checked></div>
-<div class="row"><div class="field"><label>Frame / Screen</label><select id="frameSel" onchange="saveUploadCfg()"><option value="auto">Auto (video jaisa hai)</option><option value="landscape">Landscape 16:9 — cartoon/movie</option><option value="portrait">Portrait 9:16 — mobile full</option><option value="square">Square 1:1</option></select></div>
-<div class="field"><label>Fit</label><select id="fitSel" onchange="saveUploadCfg()"><option value="contain">Full video — kuch cut nahi</option><option value="fill">Fill screen — side cut sakta hai</option></select></div></div>
-<div class="row"><div class="field"><label>Frame rate</label><select id="fpsSel" onchange="saveUploadCfg()"><option value="24">24 fps — smooth, lag kam (recommended)</option><option value="30">30 fps — zyada smooth, heavy phone chahiye</option><option value="15">15 fps — slow net</option></select></div>
-<div class="switch" style="align-self:end"><span>Smooth mode (glitch kam)</span><input type="checkbox" id="smoothOn" checked onchange="saveUploadCfg()"></div></div>
-<div class="smallnote">Landscape cartoon ke liye: Frame = Landscape 16:9, Fit = Full video, Quality = Smooth 480p (lag kam), achha net ho to HD 720p. Live mein <b>Rotate</b> button dabane se phone landscape full screen ho jayega.</div>
+<div class="row"><div class="field"><label>Frame / Screen</label><select id="frameSel" onchange="saveUploadCfg()"><option value="auto">Auto (same as video)</option><option value="landscape">Landscape 16:9 — cartoon/movie</option><option value="portrait">Portrait 9:16 — mobile full</option><option value="square">Square 1:1</option></select></div>
+<div class="field"><label>Fit</label><select id="fitSel" onchange="saveUploadCfg()"><option value="contain">Full video — nothing cut</option><option value="fill">Fill screen — sides may crop</option></select></div></div>
+<div class="row"><div class="field"><label>Frame rate</label><select id="fpsSel" onchange="saveUploadCfg()"><option value="24">24 fps — smooth, less lag (recommended)</option><option value="30">30 fps — smoother, needs a stronger phone</option><option value="15">15 fps — slow net</option></select></div>
+<div class="switch" style="align-self:end"><span>Smooth mode (fewer glitches)</span><input type="checkbox" id="smoothOn" checked onchange="saveUploadCfg()"></div></div>
+<div class="smallnote">For a landscape cartoon: Frame = Landscape 16:9, Fit = Full video, Quality = Smooth 480p (less lag). On a fast connection, use HD 720p. During the live, tap <b>Rotate</b> for full-screen landscape.</div>
 <div class="field"><label>Movie sound — <span id="vVidVol">100</span>%</label><input type="range" id="vidVol" min="0" max="150" step="5" value="100" oninput="document.getElementById('vVidVol').textContent=this.value;if(window.__vidGain)__vidGain.gain.value=this.value/100"></div></div>
  <div class="field"><label>Live title</label><input id="title" maxlength="80" placeholder="e.g. Cartoon Live"></div>
  <div class="field"><label>Description</label><textarea id="desc" maxlength="300" rows="2" placeholder="Tell viewers what this live is about"></textarea></div>
  <div class="field"><label>Tags (comma separated)</label><input id="tags" maxlength="120" placeholder="cartoon, fun, urdu"></div>
+ <div class="dashSection"><h4>2 · Camera &amp; Quality</h4><p>Camera side, privacy, category and stream quality.</p></div>
  <div class="row"><div class="field"><label>Camera</label><div class="seg"><button id="camFrontBtn" class="sel" onclick="chooseCamera('user')">Front</button><button id="camBackBtn" onclick="chooseCamera('environment')">Back</button></div></div>
  <div class="field"><label>Microphone</label><div class="seg"><button id="micOnBtn" class="sel" onclick="chooseMic(true)">Mic On</button><button id="micOffBtn" onclick="chooseMic(false)">Mic Off</button></div></div></div>
  <div class="row"><div class="field"><label>Privacy</label><select id="privacy"><option value="public">Public — show on home</option><option value="unlisted">Unlisted — link only</option></select></div>
  <div class="field"><label>Video filter</label><select id="filterSel" onchange="applyFilter()"><option value="">Natural</option><option value="f-warm">Warm</option><option value="f-cool">Cool</option><option value="f-vivid">Vivid</option><option value="f-mono">Mono</option></select></div></div>
  <div class="row">
   <div class="field"><label>Category</label><select id="cat"><option>Entertainment</option><option>Cartoon</option><option>Gaming</option><option>Music</option><option>News</option><option>Sports</option><option>Talk</option></select></div>
-  <div class="field"><label>Quality</label><select id="qual" onchange="saveUploadCfg()"><option value="480">Smooth 480p — lag kam (recommended)</option><option value="720">HD 720p</option><option value="360">Data Saver 360p</option><option value="1080">Full HD 1080p</option></select></div>
+  <div class="field"><label>Quality</label><select id="qual" onchange="saveUploadCfg()"><option value="480">Smooth 480p — less lag (recommended)</option><option value="720">HD 720p</option><option value="360">Data Saver 360p</option><option value="1080">Full HD 1080p</option></select></div>
  </div>
- <div class="field"><label>Voice quality — awaz full level</label>
+ <div class="dashSection"><h4>3 · Voice</h4><p>Voice style, mic volume and noise control.</p></div>
+ <div class="field"><label>Voice quality</label>
  <select id="voicePreset" onchange="applyVoiceSettings()">
-  <option value="studio" selected>Studio Voice — clear, rich, professional</option>
-  <option value="clear">Crystal Clear — extra saaf awaz</option>
-  <option value="deep">Deep Voice — bhari, dil chhu jane wali</option>
-  <option value="natural">Natural — original awaz</option>
+  <option value="studio" selected>Studio Voice — clear and professional</option>
+  <option value="clear">Crystal Clear — extra clear voice</option>
+  <option value="deep">Deep Voice — deep and rich</option>
+  <option value="natural">Natural — original voice</option>
  </select></div>
  <div class="field"><label>Mic volume — <span id="vMicVol">115</span>%</label><input type="range" id="micVol" min="50" max="180" step="5" value="115" oninput="applyVoiceSettings()"></div>
  <div class="row">
   <div class="switch" style="border:0"><span>Noise cancel</span><input type="checkbox" id="noiseOn" checked onchange="applyVoiceSettings()"></div>
   <div class="switch" style="border:0"><span>Echo cancel</span><input type="checkbox" id="echoOn" checked onchange="applyVoiceSettings()"></div>
  </div>
+ <div class="dashSection"><h4>4 · Live Controls</h4><p>What stays on when your live starts.</p></div>
  <div class="switch"><span>Microphone</span><input type="checkbox" id="mic" checked></div>
  <div class="switch"><span>Live comments</span><input type="checkbox" id="commentsOn" checked></div>
  <div class="switch"><span>Likes / hearts</span><input type="checkbox" id="likesOn" checked></div>
@@ -517,7 +516,7 @@ window.mlSdp=function(sdp){
  </div>
  <button class="googleBtn" id="googleBtn" onclick="loginWithGoogle()">
   <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>
-  Continue with Google
+  <span id="googleBtnLabel">Continue with Google</span>
  </button>
  <div class="orRow">or with email</div>
  <div class="field" id="authNameField" style="display:none"><label>Your name</label><input id="authName" maxlength="40" autocomplete="name" placeholder="e.g. Muhib"></div>
@@ -539,17 +538,18 @@ const toast=m=>{const t=$('toast');t.textContent=m;t.style.display='block';setTi
 let user=JSON.parse(localStorage.getItem('ml_user')||'null')||{name:'Guest',avatar:''};
 /* Login rules (YouTube style): bina login sirf live dekho; comment, like,
    settings/customize aur go-live sirf Google login ke baad. */
-let loggedIn=false,authPending=!!user.email,pendingAction='';
+let loggedIn=false,authReady=false,pendingAction='';
 const isLoggedIn=()=>loggedIn&&!!user.email;
-const showUser=()=>isLoggedIn()||(authPending&&!!user.email);
+const showUser=()=>authReady&&isLoggedIn(); /* never show a cached name before the session is verified — that was the login glitch */
 function dpHtml(cls){return user.avatar?`<img class="${cls||''}" src="${esc(user.avatar)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:esc((user.name||'M').trim()[0].toUpperCase())}
 function setDp(el){if(!el)return;const h=dpHtml();if(el._h!==h){el._h=h;el.innerHTML=h}}
 function paintAuth(){
  const lb=$('loginBtn');
- const lbHtml=showUser()?dpHtml()+`<span>${esc(user.name.split(' ')[0])}</span>`:'Sign in';
+ const lbHtml=!authReady?'Checking…':showUser()?dpHtml()+`<span>${esc(user.name.split(' ')[0])}</span>`:'Sign in';
  if(lb._h!==lbHtml){lb._h=lbHtml;lb.innerHTML=lbHtml}
+ lb.disabled=!authReady;lb.setAttribute('aria-busy',String(!authReady));
  document.body.classList.toggle('logged',isLoggedIn());
- const cb=$('customizeBtn');if(cb)cb.textContent='Customize';
+ const cb=$('customizeBtn');if(cb)cb.textContent='Settings';
  setDp($('dashAvatar'));setDp($('profAvatar'));setDp($('setAvatar'));
  const ds=$('dashSub');if(ds)ds.textContent=isLoggedIn()?('Welcome, '+user.name.split(' ')[0]+'. Your stage is ready — the world is waiting…'):'Sign in to go live.';
  if($('profName'))$('profName').textContent=isLoggedIn()?user.name:'Guest';
@@ -577,17 +577,17 @@ function resumePending(){
  const a=pendingAction||sessionStorage.getItem('ml_pending')||'';
  pendingAction='';sessionStorage.removeItem('ml_pending');
  if(!a||!isLoggedIn())return;
- if(a==='start a live'||a==='connect your social accounts')openDash();
+ if(a==='start a live')openDash();else if(a==='connect your social accounts')openSocialBridge();
  else if(a==='open settings')openSettings();
 }
 async function loginWithGoogle(){
  if(isLoggedIn())return;
  if(!sb)return authError('Sign-in could not load. Check your internet and try again.');
- const btn=$('googleBtn');btn.disabled=true;btn.lastChild.textContent=' Opening Google…';
+ const btn=$('googleBtn');btn.disabled=true;$('googleBtnLabel').textContent='Opening Google…';
  if(pendingAction)sessionStorage.setItem('ml_pending',pendingAction);
  const back=location.origin+location.pathname;
  const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:back,queryParams:{prompt:'select_account'}}});
- if(error){btn.disabled=false;btn.lastChild.textContent=' Continue with Google';authError('Google sign-in could not open: '+error.message)}
+ if(error){btn.disabled=false;$('googleBtnLabel').textContent='Continue with Google';authError('Google sign-in could not open: '+error.message)}
 }
 
 /* Professional sign-in popup: Create account / Log in / Continue with Google */
@@ -629,7 +629,7 @@ async function submitAuth(){
   }else{
    const {data,error}=await sb.auth.signInWithPassword({email,password:pass});
    if(error)throw error;
-   setAuthUser(data.user);closeAuth();toast('Welcome back, '+user.name.split(' ')[0]);
+   setAuthUser((data.session&&data.session.user)||data.user);closeAuth();toast('Welcome back, '+user.name.split(' ')[0]);
   }
  }catch(e){authError(e.message||'Sign-in failed. Please try again.')}
  btn.disabled=false;btn.textContent=authMode==='create'?'Create account':'Log in';
@@ -639,8 +639,9 @@ setAuthTab('login');
 let lastAuthKey='';
 function setAuthUser(u){
  const key=u?(u.email+'|'+((u.user_metadata||{}).full_name||'')+'|'+((u.user_metadata||{}).avatar_url||'')):'';
- if(key===lastAuthKey&&authPending===false)return;
- lastAuthKey=key;authPending=false;
+ const wasLoggedIn=isLoggedIn();
+ if(key===lastAuthKey&&authReady)return;
+ lastAuthKey=key;authReady=true;
  if(u){
   loggedIn=true;
   const md=u.user_metadata||{};
@@ -652,7 +653,7 @@ function setAuthUser(u){
   localStorage.setItem('ml_user',JSON.stringify(user));
  }else{loggedIn=false;user={name:'Guest',avatar:''};localStorage.removeItem('ml_user')}
  paintAuth();
- if(isLoggedIn()){closeAuth();resumePending()}
+ if(isLoggedIn()&&!wasLoggedIn){closeAuth();resumePending()}
 }
 /* Google login (same Supabase project as Muhib AI) */
 const sb=window.supabase?window.supabase.createClient('https://skxsksgtadvbsbkksjjp.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNreHNrc2d0YWR2YnNia2tzampwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc5OTQ3ODMsImV4cCI6MjExMzU3MDc4M30.HPGrhM_Subr49tPbOSRCQ1BZGbsi8hMdhxzyPrnRtrY'):null;
@@ -663,10 +664,13 @@ if(location.hash.includes('error')){
  history.replaceState(null,'',location.pathname+location.search);
  if(em)setTimeout(()=>{openAuth();authError('Google sign-in did not finish: '+em.replace(/\+/g,' '))},300);
 }
-if(sb)sb.auth.getSession().then(({data})=>setAuthUser(data.session&&data.session.user));
-if(sb)sb.auth.onAuthStateChange((_e,session)=>setAuthUser(session&&session.user));
+if(sb){sb.auth.getSession().then(({data})=>setAuthUser(data.session&&data.session.user)).catch(()=>setAuthUser(null));
+ sb.auth.onAuthStateChange((_e,session)=>setAuthUser(session&&session.user));
+ setTimeout(()=>{if(!authReady)setAuthUser(null)},6000);
+}else setAuthUser(null);
 paintAuth();
 $('loginBtn').onclick=async()=>{
+ if(!authReady)return;
  if(isLoggedIn()){if(confirm('Sign out of Muhib Live?')){await sb.auth.signOut();setAuthUser(null);toast('Signed out — you can still watch lives')}return}
  openAuth();
 };
@@ -742,7 +746,7 @@ async function startLive(){
      vTrack=vs.getVideoTracks()[0];vTrack.contentHint='motion';
      window.__mlScaleDown=Math.max(1,Math.min(v.videoWidth/tw,v.videoHeight/th));
      try{await vTrack.applyConstraints({frameRate:{max:fps}})}catch(e){}
-     toast((tw>th?'Landscape ':'')+'Smooth direct mode · '+fps+'fps — lag kam set');
+     toast((tw>th?'Landscape · ':'')+'Smooth direct mode · '+fps+' fps');
    }else{
      window.__mlScaleDown=1;
      const cv=document.createElement('canvas');cv.width=tw;cv.height=th;
@@ -979,10 +983,22 @@ renderRooms();
 </script>
 <!-- ML_CUSTOMIZE_V2 -->
 <div class="sheet" id="settings"><div class="panel">
- <h3>Dashboard — Customize</h3><p>Everything is editable. Changes apply instantly and are saved on this device.</p>
- <div class="dashtabs"><button class="sel" onclick="setTab(this,'tabTheme')">Theme</button><button onclick="setTab(this,'tabText')">Text</button><button onclick="setTab(this,'tabProfile')">Profile</button></div>
+ <h3>Settings</h3><p>Everything in one place. Changes apply instantly and are saved on this device.</p>
+ <div class="dashtabs"><button class="sel" data-tab="tabProfile" onclick="setTab(this,'tabProfile')">Profile</button><button data-tab="tabSocial" onclick="setTab(this,'tabSocial')">Social Accounts</button><button data-tab="tabTheme" onclick="setTab(this,'tabTheme')">Theme</button><button data-tab="tabText" onclick="setTab(this,'tabText')">Text</button></div>
 
- <div id="tabTheme">
+ <div id="tabSocial" style="display:none">
+  <div class="stepsBox"><b>How to connect</b><br>1. Write your username for each account below.<br>2. Tap <b>Save Accounts</b> — you will see “Connected”.<br>3. Start your live here. An announcement panel will appear so you can tell your audience in one tap, with your live link.</div>
+  <div class="socialRow"><div class="field"><label>Instagram username</label><input id="sbIg" maxlength="40" placeholder="@yourname" autocomplete="off"></div><button class="ghost" type="button" onclick="sbOpen('ig')">Open</button></div>
+  <div class="socialRow"><div class="field"><label>Facebook page / profile</label><input id="sbFb" maxlength="60" placeholder="facebook.com/yourpage" autocomplete="off"></div><button class="ghost" type="button" onclick="sbOpen('fb')">Open</button></div>
+  <div class="socialRow"><div class="field"><label>YouTube channel</label><input id="sbYt" maxlength="60" placeholder="@yourchannel" autocomplete="off"></div><button class="ghost" type="button" onclick="sbOpen('yt')">Open</button></div>
+  <div class="socialRow"><div class="field"><label>TikTok username</label><input id="sbTt" maxlength="40" placeholder="@yourname" autocomplete="off"></div><button class="ghost" type="button" onclick="sbOpen('tt')">Open</button></div>
+  <div class="sbStatus" id="sbStatus"></div>
+  <div class="switch"><span>Show announcement panel when live starts</span><input type="checkbox" id="sbAnnounce" checked onchange="sbSave()"></div>
+  <button class="btn" type="button" style="width:100%;margin-top:12px" onclick="sbSave();toast('Social accounts saved — connected')">Save Accounts</button>
+  <p class="smallnote" style="margin-top:12px">Please note: sending one live <b>video</b> to all four platforms at the same time (multistream) is not possible from this free website alone — each platform needs its own live stream through an RTMP relay server with that platform’s stream key. This section saves your accounts and gives you one-tap announcements and live setup links. Never write a stream key on this page or in chat.</p>
+ </div>
+
+ <div id="tabTheme" style="display:none">
   <div class="field"><label>Premium color presets</label><div class="presetrow" id="presets"></div></div>
   <div class="setgrid">
    <div class="field"><label>Accent color 1</label><input type="color" id="cAccent"></div>
@@ -1016,7 +1032,7 @@ renderRooms();
   </div>
  </div>
 
- <div id="tabProfile" style="display:none">
+ <div id="tabProfile">
   <div class="field"><label>Display name (live host name)</label><input id="pName" maxlength="40"></div>
   <div class="profileCard"><div class="avatar" id="setAvatar">M</div><div style="flex:1;min-width:0"><b id="setName">Guest</b><small id="setEmail"></small></div></div>
   <div class="field"><label>Upload profile photo (DP)</label><input type="file" id="pAvatarFile" accept="image/*"></div>
@@ -1074,9 +1090,10 @@ function paintSettings(){
  if($('pMic')){$('pMic').checked=cfg.mic;$('pComments').checked=cfg.comments;$('pFront').checked=cfg.front}
  document.querySelectorAll('.preset').forEach((el,i)=>el.classList.toggle('sel',i===cfg.preset));
 }
-function openSettings(){if(!requireLogin('open settings'))return;$('settings').classList.add('on');paintSettings()}
+function openSettings(){if(!requireLogin('open settings'))return;$('settings').classList.add('on');paintSettings();if(typeof sbPaint==='function')sbPaint()}
+function openSettingsTab(id){closeDash();if(!requireLogin('open settings'))return;openSettings();const b=document.querySelector('.dashtabs button[data-tab="'+id+'"]');if(b)setTab(b,id)}
 function closeSettings(){$('settings').classList.remove('on');toast('Settings saved')}
-function setTab(btn,id){['tabTheme','tabText','tabProfile'].forEach(x=>$(x).style.display=x===id?'block':'none');btn.parentElement.querySelectorAll('button').forEach(b=>b.classList.toggle('sel',b===btn))}
+function setTab(btn,id){['tabProfile','tabSocial','tabTheme','tabText'].forEach(x=>{const e=$(x);if(e)e.style.display=x===id?'block':'none'});document.querySelectorAll('.dashtabs button').forEach(b=>b.classList.toggle('sel',b.dataset.tab===id))}
 function resetSettings(){cfg={...ML_DEF};saveCfg();applyCfg();toast('Default theme restored')}
 $('presets').innerHTML=ML_PRESETS.map((p,i)=>`<button class="preset" style="background:linear-gradient(135deg,${p.a},${p.b})" onclick="usePreset(${i})">${p.n}</button>`).join('');
 function usePreset(i){const p=ML_PRESETS[i];cfg={...cfg,preset:i,a:p.a,b:p.b,bg:p.bg,card:p.card,txt:p.txt,line:p.line};saveCfg();applyCfg()}
@@ -1306,7 +1323,7 @@ function applyVoiceSettings(){
    rawMicTrack.applyConstraints(micConstraints()).catch(()=>{});
  }
  const label=$('voicePreset')?$('voicePreset').selectedOptions[0].textContent.split('—')[0].trim():'Studio Voice';
- if(hosting||previewStream)toast(label+' — awaz set');
+ if(hosting||previewStream)toast(label+' — voice set');
 }
 </script>
 
@@ -1322,7 +1339,7 @@ function onVideoFile(){
  probe.onloadedmetadata=()=>{
    const mins=Math.floor(probe.duration/60),secs=Math.round(probe.duration%60);
    info.textContent=f.name+' · '+fmtSize(f.size)+' · '+probe.videoWidth+'×'+probe.videoHeight+' · '+mins+'m '+secs+'s — ready, no size limit.';
-   if(probe.videoWidth>probe.videoHeight&&$('frameSel')){$('frameSel').value='landscape';saveUploadCfg();toast('Landscape video — frame Landscape 16:9 set ho gaya')} const lowEnd=(navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=3;if(lowEnd||probe.videoHeight>720||f.size>3e8){$('qual').value='480';if($('fpsSel'))$('fpsSel').value='24';saveUploadCfg();toast('Smooth mode set: 480p · 24fps — lag kam hoga')}
+   if(probe.videoWidth>probe.videoHeight&&$('frameSel')){$('frameSel').value='landscape';saveUploadCfg();toast('Landscape video — frame set to Landscape 16:9')} const lowEnd=(navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=3;if(lowEnd||probe.videoHeight>720||f.size>3e8){$('qual').value='480';if($('fpsSel'))$('fpsSel').value='24';saveUploadCfg();toast('Smooth mode set: 480p · 24 fps for less lag')}
    URL.revokeObjectURL(probe.src);
  };
  probe.onerror=()=>{info.textContent=f.name+' · '+fmtSize(f.size)+' — ready. If this format does not play, try MP4.'};
@@ -1953,13 +1970,13 @@ function saveUploadCfg(){try{localStorage.setItem('mlUploadCfg',JSON.stringify({
 /* ML v6 Social Bridge */
 function sbLoad(){try{return JSON.parse(localStorage.getItem('mlSocialBridge')||'{}')}catch(e){return{}}}
 function sbSave(){try{localStorage.setItem('mlSocialBridge',JSON.stringify({ig:$('sbIg').value.trim(),fb:$('sbFb').value.trim(),yt:$('sbYt').value.trim(),tt:($('sbTt')||{}).value?$('sbTt').value.trim():'',announce:$('sbAnnounce').checked}))}catch(e){}sbPaintStatus()}
-function sbPaintStatus(){const b=sbLoad();const on=[b.ig&&'Instagram',b.fb&&'Facebook',b.yt&&'YouTube',b.tt&&'TikTok'].filter(Boolean);const t=on.length?('✓ Connected: '+on.join(' · ')):'Abhi koi account save nahi — username likh kar Save Connect dabayein.';['sbStatus','sbHomeStatus'].forEach(id=>{const e=$(id);if(e)e.textContent=t})}
-function openSocialBridge(k){if(!requireLogin('connect your social accounts'))return;openDash();setTimeout(()=>{const el=$('socialBridge');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});const inp={ig:'sbIg',fb:'sbFb',yt:'sbYt',tt:'sbTt'}[k];if(inp&&$(inp)&&!$(inp).value)$(inp).focus()},350)}
+function sbPaintStatus(){const b=sbLoad();const on=[b.ig&&'Instagram',b.fb&&'Facebook',b.yt&&'YouTube',b.tt&&'TikTok'].filter(Boolean);const t=on.length?('✓ Connected: '+on.join(' · ')):'No account saved yet — write your username and tap Save Accounts.';['sbStatus'].forEach(id=>{const e=$(id);if(e)e.textContent=t})}
+function openSocialBridge(k){if(!requireLogin('connect your social accounts'))return;openSettingsTab('tabSocial');setTimeout(()=>{const inp={ig:'sbIg',fb:'sbFb',yt:'sbYt',tt:'sbTt'}[k];if(inp&&$(inp)&&!$(inp).value)$(inp).focus()},250)}
 function sbPaint(){const b=sbLoad();if($('sbIg')){$('sbIg').value=b.ig||'';$('sbFb').value=b.fb||'';$('sbYt').value=b.yt||'';if($('sbTt'))$('sbTt').value=b.tt||'';$('sbAnnounce').checked=b.announce!==false}sbPaintStatus()}
 ['sbIg','sbFb','sbYt','sbTt'].forEach(id=>{const el=$(id);if(el)el.addEventListener('change',sbSave)});
 sbPaint();
 function sbLiveUrl(){return location.href.split('?')[0].split('#')[0]+(cur?'?live='+cur.id:'')}
-function sbText(){return '🔴 MAIN LIVE HOON! '+(cur?cur.title:'')+' — yahan dekho: '+sbLiveUrl()}
+function sbText(){return '🔴 I AM LIVE NOW! '+(cur?cur.title:'')+' — watch here: '+sbLiveUrl()}
 function sbOpen(k){
  sbSave();const urls={yt:'https://studio.youtube.com/channel/UC/livestreaming',fb:'https://www.facebook.com/live/producer',ig:'https://www.instagram.com/',tt:'https://www.tiktok.com/live'};
  window.open(urls[k],'_blank','noopener');
@@ -1968,7 +1985,7 @@ function sbAnnounce(k){
  const t=encodeURIComponent(sbText()),u=encodeURIComponent(sbLiveUrl());
  if(k==='fb')window.open('https://www.facebook.com/sharer/sharer.php?u='+u+'&quote='+t,'_blank','noopener');
  else if(k==='yt')window.open('https://studio.youtube.com/channel/UC/livestreaming','_blank','noopener');
- else if(k==='ig'||k==='tt'){navigator.clipboard&&navigator.clipboard.writeText(sbText());toast('Announcement copied — '+(k==='ig'?'Instagram':'TikTok')+' par paste kar dein');window.open(k==='ig'?'https://www.instagram.com/':'https://www.tiktok.com/live','_blank','noopener')}
+ else if(k==='ig'||k==='tt'){navigator.clipboard&&navigator.clipboard.writeText(sbText());toast('Announcement copied — paste it on '+(k==='ig'?'Instagram':'TikTok'));window.open(k==='ig'?'https://www.instagram.com/':'https://www.tiktok.com/live','_blank','noopener')}
 }
 function sbCopy(){const t=sbText();if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast('Live announcement copied'));else toast(t)}
 let sbShownFor='';
@@ -1978,7 +1995,7 @@ setInterval(()=>{
  try{if(stream)stream.getTracks().forEach(t=>{if('contentHint' in t)t.contentHint=t.kind==='audio'?'speech':'motion'})}catch(e){}
  if(hosting&&cur&&sbLoad().announce!==false&&sbShownFor!==cur.id){
    sbShownFor=cur.id;
-   panel.innerHTML='<b>🔴 Aap live hain — audience ko bata dein</b><small>Ek tap se Facebook par post karein, announcement copy karke Instagram/YouTube par laga dein. Video multistream ke liye RTMP relay server chahiye hota hai — ye panel announcement ke liye hai.</small><div class="sbRow"><button onclick="sbAnnounce(\'fb\')">Facebook</button><button onclick="sbAnnounce(\'ig\')">Instagram</button><button onclick="sbAnnounce(\'yt\')">YouTube</button><button onclick="sbAnnounce(\'tt\')">TikTok</button></div><div class="sbRow" style="margin-top:8px"><button class="ghost2" onclick="sbCopy()">Copy announcement</button><button class="ghost2" onclick="document.getElementById(\'sbPanel\').style.display=\'none\'">Band karein</button></div>';
+   panel.innerHTML='<b>🔴 You are live — tell your audience</b><small>Post to Facebook in one tap, or copy the announcement for Instagram, YouTube and TikTok. This panel is for announcements; video multistream needs an RTMP relay server.</small><div class="sbRow"><button onclick="sbAnnounce(\'fb\')">Facebook</button><button onclick="sbAnnounce(\'ig\')">Instagram</button><button onclick="sbAnnounce(\'yt\')">YouTube</button><button onclick="sbAnnounce(\'tt\')">TikTok</button></div><div class="sbRow" style="margin-top:8px"><button class="ghost2" onclick="sbCopy()">Copy announcement</button><button class="ghost2" onclick="document.getElementById(\'sbPanel\').style.display=\'none\'">Close</button></div>';
    panel.style.display='block';
    setTimeout(()=>{panel.style.display='none'},45000);
  }
